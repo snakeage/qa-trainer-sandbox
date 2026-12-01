@@ -9,10 +9,41 @@
 - **Автоматизация:** `uv`, `pytest`, `pytest-xdist`, `Playwright` (API + UI), `Allure`, `ruff`, `mypy`
 - **CI/CD:** `GitHub Actions`
 
+## Быстрый старт (Docker Compose)
+
+```zsh
+cp .env.example .env
+docker compose up -d --build
+```
+
+После запуска:
+- **UI (React + Vite):** `http://localhost:5173`
+- **Swagger UI (OpenAPI):** `http://localhost:8000/docs`
+- **OpenAPI JSON (для импорта в Postman):** `http://localhost:8000/openapi.json`
+- **Healthcheck:** `http://localhost:8000/health`
+
+### Подключение к PostgreSQL из DBeaver
+- **Host:** `localhost` · **Port:** `5432`
+- **Database:** `qa_trainer` · **User:** `qa_user` · **Password:** `qa_password`
+
+### Демо-данные
+- **Готовый аккаунт:** `student@qa-sandbox.dev` / `Password123!`
+- **Тестовые карты (модуль оплаты):**
+  - `4276 0000 0000 0000` -> `paid` (активирует подписку `pro`)
+  - `4276 0000 0000 0001` -> `failed` (недостаточно средств)
+  - `4276 0000 0000 0002` -> `failed` (ошибка шлюза)
+  - Любые другие 16 цифр -> `pending` (ожидает вызова `POST /payments/{id}/webhook`)
+
+### Режим учебных багов (`DEMO_BUGS`)
+По умолчанию `DEMO_BUGS=false`. Чтобы потренироваться в поиске дефектов и сверке данных в БД:
+```zsh
+DEMO_BUGS=true docker compose up -d --build
+```
+
 ## Статус разработки
 
 - [x] Инициализация репозитория (`main`)
-- [ ] `feat/stand-docker` — бэкенд, Swagger, PostgreSQL, React UI и `docker-compose.yml`
+- [x] `feat/stand-docker` — бэкенд, Swagger, PostgreSQL, React UI и `docker-compose.yml`
 - [ ] `docs/qa-artifacts` — тест-план, чек-листы, тест-дизайн, баг-репорты, Postman, SQL-проверки
 - [ ] `test/api-ui` — автотесты на Python (`pytest` + `Playwright` + `Pydantic v2` + `Allure`)
 - [ ] `ci/github-actions` — автоматический прогон линтеров и тестов в PR
