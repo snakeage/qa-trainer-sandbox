@@ -1,0 +1,40 @@
+# Local AI assistant rules (keep private, do not push to public portfolio)
+AGENTS.md
+GEMINI.md
+.agents/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python / uv / tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# QA reports and test artifacts
+allure-results/
+allure-report/
+playwright-report/
+test-results/
+blob-report/
+
+# Node / React / Vite
+node_modules/
+frontend/dist/
+.vite/
+*.tsbuildinfo
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
