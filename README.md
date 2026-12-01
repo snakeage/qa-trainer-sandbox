@@ -16,3 +16,17 @@
 - [ ] `docs/qa-artifacts` — тест-план, чек-листы, тест-дизайн, баг-репорты, Postman, SQL-проверки
 - [ ] `test/api-ui` — автотесты на Python (`pytest` + `Playwright` + `Pydantic v2` + `Allure`)
 - [ ] `ci/github-actions` — автоматический прогон линтеров и тестов в PR
+
+## Работа с Git
+
+Изменения в `main` вносятся через тематические ветки (`<type>/<краткое-имя>`) и Pull Request. Сообщения коммитов — в стиле **Conventional Commits** (`<type>: <описание>`):
+
+| Префикс | Когда используется | Пример ветки / коммита |
+| :--- | :--- | :--- |
+| `feat` | Новая функциональность или компонент | `feat/stand-docker` / `feat: add booking endpoint` |
+| `fix` | Исправление бага | `fix/slot-validation` / `fix: return 409 on double booking` |
+| `docs` | Документация, `README`, QA-артефакты | `docs/qa-artifacts` / `docs: add bug reports` |
+| `test` | Автотесты (API / UI) | `test/api-smoke` / `test: cover auth endpoints` |
+| `ci` | Настройка CI/CD (`GitHub Actions`) | `ci/github-actions` / `ci: add PR quality gate` |
+| `refactor` | Улучшение кода без изменения поведения | `refactor/page-objects` / `refactor: extract login page` |
+| `chore` | Конфиги, зависимости, `.gitignore` | `chore/uv-setup` / `chore: configure ruff and mypy` |
